@@ -542,3 +542,5 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 .backoffice-strip:hover .backoffice-strip__arrow { color: var(--accent); transform: translate(3px, 0); }
 .backoffice-strip__title span { display: none; }
+.system-grid > .system-card:last-child:nth-child(odd){grid-column:1/-1}
+@media(max-width:720px){.system-grid > .system-card:last-child:nth-child(odd){grid-column:auto}}
