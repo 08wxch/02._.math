@@ -18,7 +18,7 @@
   <link rel="preload" href="./assets/fonts/kanit-600-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/ibm-plex-sans-thai-400-thai.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/ibm-plex-sans-thai-600-thai.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=20261127d">
+  <link rel="stylesheet" href="./styles.css?v=20261127e">
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -343,46 +343,36 @@
     })();
   </script>
   <script>
-    // Make the hero labels orbit around the system mark while keeping the text upright.
+    // Orbit every hero label on one shared circle around the system mark.
     (() => {
       const visual = document.getElementById('hero-visual');
       if (!visual) return;
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const tags = [...visual.querySelectorAll('.float-tag')];
       if (!tags.length) return;
-      const bases = [];
-      const vr = visual.getBoundingClientRect();
-      const cx = vr.width / 2, cy = vr.height / 2;
-      tags.forEach((el, i) => {
-        const r = el.getBoundingClientRect();
-        const x = r.left - vr.left + r.width / 2;
-        const y = r.top - vr.top + r.height / 2;
-        bases.push({ rx: Math.abs(x - cx), ry: Math.abs(y - cy), angle: Math.atan2(y - cy, x - cx), speed: .00010 + (i % 3) * .000018, direction: i % 2 ? -1 : 1 });
-        el.style.left = `${x}px`;
-        el.style.top = `${y}px`;
-        el.style.right = 'auto';
-        el.style.bottom = 'auto';
-        el.style.transform = 'translate(-50%, -50%)';
-      });
+      const bases = tags.map((el, i) => ({ angle: -Math.PI / 2 + (i * Math.PI * 2 / tags.length) }));
       visual.classList.add('is-orbiting');
       let raf = 0;
       const start = performance.now();
-      const frame = (now) => {
+      const place = (now) => {
         const w = visual.clientWidth, h = visual.clientHeight;
-        const cxx = w / 2, cyy = h / 2;
-        const t = now - start;
+        const cx = w / 2, cy = h / 2;
+        const radius = Math.max(112, Math.min(w, h) * .36);
+        const time = now - start;
         tags.forEach((el, i) => {
-          const b = bases[i];
-          const angle = b.angle + t * b.speed * b.direction;
-          el.style.left = `${cxx + Math.cos(angle) * b.rx}px`;
-          el.style.top = `${cyy + Math.sin(angle) * b.ry}px`;
+          const angle = bases[i].angle + time * .00009;
+          el.style.left = `${cx + Math.cos(angle) * radius}px`;
+          el.style.top = `${cy + Math.sin(angle) * radius}px`;
+          el.style.right = 'auto';
+          el.style.bottom = 'auto';
+          el.style.transform = 'translate(-50%, -50%)';
         });
-        raf = requestAnimationFrame(frame);
+        raf = requestAnimationFrame(place);
       };
-      raf = requestAnimationFrame(frame);
+      raf = requestAnimationFrame(place);
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) { cancelAnimationFrame(raf); raf = 0; }
-        else if (!raf) { raf = requestAnimationFrame(frame); }
+        else if (!raf) { raf = requestAnimationFrame(place); }
       });
     })();
   </script>
