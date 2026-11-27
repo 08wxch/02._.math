@@ -543,10 +543,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .backoffice-strip:hover .backoffice-strip__arrow { color: var(--accent); transform: translate(3px, 0); }
 .backoffice-strip__title span { display: none; }
 
-/* floating video shortcut */
-.video-float { position: fixed; right: 22px; bottom: 22px; z-index: 40; display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 8px 13px 8px 10px; border: 1px solid #0a0a0a; border-radius: 999px; background: #0a0a0a; color: #f5f0e4; text-decoration: none; font: inherit; font-size: 12px; font-weight: 600; letter-spacing: .01em; box-shadow: 0 12px 30px rgba(10,10,10,.2); transition: transform .18s ease, box-shadow .18s ease; }
-.video-float:hover { transform: translateY(-2px); box-shadow: 0 16px 34px rgba(10,10,10,.28); }
-.video-float__dot { width: 7px; height: 7px; border-radius: 50%; background: #d9ff43; box-shadow: 0 0 0 3px rgba(217,255,67,.14); }
-.video-float__label { text-transform: lowercase; }
-.video-float svg { width: 14px; height: 14px; color: #d9ff43; }
-@media (max-width: 640px) { .video-float { right: 14px; bottom: 14px; min-height: 38px; padding: 7px 11px 7px 9px; font-size: 11px; } }
+ }
+
+a.float-tag{text-decoration:none;color:var(--ink);cursor:pointer}a.float-tag:hover{border-color:rgba(10,10,10,.38);background:rgba(255,253,248,.96)}

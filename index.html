@@ -18,7 +18,7 @@
   <link rel="preload" href="./assets/fonts/kanit-600-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/ibm-plex-sans-thai-400-thai.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/ibm-plex-sans-thai-600-thai.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=20261127b">
+  <link rel="stylesheet" href="./styles.css?v=20261127c">
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -68,6 +68,7 @@
         <span class="float-tag float-tag--b"><span class="float-tag__dot"></span> book <small>คอร์สเรียน &amp; ผู้ปกครอง</small></span>
         <span class="float-tag float-tag--c"><span class="float-tag__dot"></span> library <small>คลังหนังสือคณิต</small></span>
         <span class="float-tag float-tag--d"><span class="float-tag__dot"></span> dictionary <small>คลังคำศัพท์</small></span>
+        <a class="float-tag float-tag--e" href="https://videos.02math.com/learn" target="_blank" rel="noopener"><span class="float-tag__dot"></span> video <small>คอร์สวิดีโอ</small></a>
       </div>
     </section>
 
@@ -169,11 +170,6 @@
       </div>
     </section>
 
-    <a class="video-float" href="https://videos.02math.com/learn" target="_blank" rel="noopener" aria-label="เปิดคอร์สวิดีโอ 02._.video">
-      <span class="video-float__dot" aria-hidden="true"></span>
-      <span class="video-float__label">video</span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-    </a>
     <a class="backoffice-strip" href="./admin/" aria-label="เข้าสู่ระบบหลังบ้าน">
       <span class="backoffice-strip__eyebrow">สำหรับทีมงาน</span>
       <span class="backoffice-strip__title">เข้าสู่หลังบ้าน
@@ -206,7 +202,7 @@
     document.querySelector('[data-year]').textContent = new Date().getFullYear();
     const on02Math = /(^|\.)02math\.com$/i.test(location.hostname);
     const routes = on02Math
-      ? { mock: 'https://mock.02math.com', book: 'https://book.02math.com', admin: 'https://admin.02math.com', library: 'https://library.02math.com', dictionary: 'https://dictionary.02math.com', form: 'https://08wxch.github.io/02._.mock/form/' }
+      ? { mock: 'https://mock.02math.com', book: 'https://book.02math.com', admin: 'https://admin.02math.com', library: 'https://library.02math.com', dictionary: 'https://dictionary.02math.com', video: 'https://videos.02math.com/learn', form: 'https://08wxch.github.io/02._.mock/form/' }
       : { mock: 'https://08wxch.github.io/02._.mock/', book: 'https://08wxch.github.io/02._.book/', admin: 'https://08wxch.github.io/02._.admin/', library: 'https://library.02math.com', dictionary: 'https://08wxch.github.io/02._.dictionary/', form: 'https://08wxch.github.io/02._.mock/form/' };
     document.querySelectorAll('[data-service]').forEach((link) => {
       const key = link.dataset.service;
