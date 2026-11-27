@@ -546,3 +546,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
  }
 
 a.float-tag{text-decoration:none;color:var(--ink);cursor:pointer}a.float-tag:hover{border-color:rgba(10,10,10,.38);background:rgba(255,253,248,.96)}
+
+.float-tag{text-decoration:none;color:var(--ink);cursor:pointer}
+.float-tag:hover{border-color:rgba(10,10,10,.42);background:rgba(255,253,248,.96)}
+.hero__visual.is-orbiting .float-tag{animation:none;will-change:left,top}
